@@ -4,7 +4,7 @@ Laravel 12 + Sanctum API backend for **Certify**, a university certification/ass
 
 ## Stack
 
-- PHP ^8.3, Laravel 12, PostgreSQL
+- PHP 8.4, Laravel 12, PostgreSQL
 - Auth: Laravel Sanctum (token-based)
 - PDF: barryvdh/laravel-dompdf
 - Excel: maatwebsite/excel ^4
