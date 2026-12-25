@@ -56,6 +56,23 @@ class UserControllerTest extends TestCase
         $this->assertTrue(Hash::check('newpassword', $user->fresh()->password));
     }
 
+    public function test_deactivating_user_revokes_tokens(): void
+    {
+        $this->actingAsAdmin();
+        $user = User::factory()->create();
+        $user->createToken('api-token');
+
+        $this->putJson("/api/users/{$user->id}", [
+            'name' => $user->name,
+            'username' => $user->username,
+            'email' => $user->email,
+            'role' => $user->role,
+            'status' => false,
+        ])->assertStatus(200);
+
+        $this->assertSame(0, $user->tokens()->count());
+    }
+
     public function test_new_instruktur_is_linked_to_prodi(): void
     {
         $this->actingAsAdmin();

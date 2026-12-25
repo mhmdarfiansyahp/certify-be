@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\Asesmens;
+use App\Models\Sertifikasi;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
 
@@ -38,7 +39,7 @@ class DashboardService
             ->get();
 
         $summary = [
-            'total_mahasiswa' => (clone $query)->count(),
+            'total_mahasiswa' => (clone $query)->distinct()->count('users.id'),
 
             'kompeten' => (clone $query)
                 ->where('asesmens.status_kompetensi', 'Kompeten')
@@ -53,9 +54,13 @@ class DashboardService
                 ->count(),
 
             'belum_dinilai' => User::where('role', 'mahasiswa')
-                ->where('prodi_id', $prodiId)
+                ->when($prodiId, fn ($q) => $q->where('prodi_id', $prodiId))
+                ->when($sertifikasiId, fn ($q) => $q->whereIn(
+                    'prodi_id',
+                    Sertifikasi::whereKey($sertifikasiId)->select('prodi_id')
+                ))
                 ->whereDoesntHave('asesmens', function ($q) use ($sertifikasiId) {
-                    $q->where('sertifikasi_id', $sertifikasiId);
+                    $q->when($sertifikasiId, fn ($q) => $q->where('sertifikasi_id', $sertifikasiId));
                 })
                 ->count(),
         ];

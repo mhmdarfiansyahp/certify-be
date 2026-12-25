@@ -45,6 +45,12 @@ class RouteServiceProvider extends ServiceProvider
      */
     protected function configureRateLimiting()
     {
+        // Dihitung per email + IP, supaya satu jaringan kampus tidak berbagi jatah.
+        RateLimiter::for('auth', fn (Request $request) => [
+            Limit::perMinute(5)->by(strtolower((string) $request->input('email')) . '|' . $request->ip()),
+            Limit::perMinute(60)->by($request->ip()),
+        ]);
+
         RateLimiter::for('api', function (Request $request) {
             return Limit::perMinute(60)->by($request->user()?->id ?: $request->ip());
         });

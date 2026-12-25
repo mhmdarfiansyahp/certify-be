@@ -1,8 +1,8 @@
-<html lang="id">
+<html lang="en">
 
 <head>
     <meta charset="UTF-8">
-    <title>Surat Keterangan Kompetensi</title>
+    <title>Certificate of Competency</title>
     <style>
         body {
             font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
@@ -75,71 +75,71 @@
 <body>
 
     <div class="kop-surat">
-        <h2>UNIVERSITAS TEKNOLOGI KAMPUS</h2>
-        <p>Jl. Jenderal Sudirman No. 123, Jakarta Telp: (021) 123456</p>
-        <p>Website: www.kampus.ac.id | Email: info@kampus.ac.id</p>
+        <h2>EXAMPLE POLYTECHNIC</h2>
+        <p>Office of Academic Certification</p>
+        <p>Website: www.example.com | Email: info@example.com</p>
     </div>
 
     <div class="judul-surat">
-        <h3>SURAT KETERANGAN KOMPETENSI</h3>
-        <p>Nomor: SKK/{{ $asesmen->certificate_code }}</p>
+        <h3>CERTIFICATE OF COMPETENCY</h3>
+        <p>Certificate No. {{ $asesmen->certificate_code }}</p>
     </div>
 
     <div class="content">
-        <p>Rektor Universitas Teknologi Kampus dengan ini menerangkan bahwa:</p>
+        <p>This is to certify that:</p>
 
         <table class="table-data">
             <tr>
-                <td width="35%">Nama Mahasiswa</td>
+                <td width="35%">Student Name</td>
                 <td width="5%">:</td>
                 <td width="60%"><strong>{{ $asesmen->user->name }}</strong></td>
             </tr>
             <tr>
-                <td>Nomor Induk Mahasiswa</td>
+                <td>Student ID</td>
                 <td>:</td>
                 <td>{{ $asesmen->user->nim }}</td>
             </tr>
             <tr>
-                <td>Program Studi</td>
+                <td>Study Program</td>
                 <td>:</td>
                 <td>{{ $asesmen->sertifikasi->prodi?->nama_prodi ?? '-' }}</td>
             </tr>
         </table>
 
-        <p>Telah dinyatakan <strong>KOMPETEN</strong> dalam asesmen kompetensi yang diselenggarakan pada tanggal
-            {{ \Carbon\Carbon::parse($asesmen->tanggal_asesmen)->translatedFormat('d F Y') }} untuk skema sertifikasi:
+        <p>has been declared <strong>COMPETENT</strong> in the competency assessment held on
+            {{ \Carbon\Carbon::parse($asesmen->tanggal_asesmen)->translatedFormat('d F Y') }} for the following certification:
         </p>
 
         <table class="table-data">
             <tr>
-                <td width="35%">Nama Sertifikasi</td>
+                <td width="35%">Certification</td>
                 <td width="5%">:</td>
                 <td width="60%"><strong>{{ $asesmen->sertifikasi->nama_sertifikasi }}</strong></td>
             </tr>
             <tr>
-                <td>Lembaga Penyelenggara</td>
+                <td>Issuing Institution</td>
                 <td>:</td>
                 <td>{{ $asesmen->sertifikasi->lembaga }}</td>
             </tr>
             <tr>
-                <td>Tingkat / Level</td>
+                <td>Level</td>
                 <td>:</td>
-                <td>{{ $asesmen->sertifikasi->level }}</td>
+                <td>{{ ['Nasional' => 'National', 'Internasional' => 'International'][$asesmen->sertifikasi->level] ?? $asesmen->sertifikasi->level }}</td>
             </tr>
         </table>
 
-        <p>Surat keterangan ini diterbitkan secara sistem sebagai bukti sementara sebelum Sertifikat Resmi diterbitkan
-            oleh lembaga terkait.</p>
+        <p>This document is issued by the system as temporary proof until the official certificate is released by the
+            issuing institution. Scan the QR code to verify it.</p>
     </div>
 
     <div class="footer">
-        <p>Jakarta, {{ \Carbon\Carbon::now()->translatedFormat('d F Y') }}<br>Mengetahui,</p>
+        <p>Issued on {{ \Carbon\Carbon::now()->translatedFormat('d F Y') }}</p>
 
         <div class="qr-section">
-            <img src="data:image/svg+xml;base64,{{ $qrCode }}" alt="QR Code Verifikasi" width="120">
+            <img src="data:image/svg+xml;base64,{{ $qrCode }}" alt="Verification QR code" width="120">
         </div>
 
-        <p><strong>Tim Administrasi Sertifikasi</strong></p>
+        <p><strong>Certification Office</strong></p>
     </div>
 
     <div class="clear"></div>

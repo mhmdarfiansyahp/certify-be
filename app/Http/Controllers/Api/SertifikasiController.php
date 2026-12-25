@@ -126,7 +126,7 @@ class SertifikasiController extends Controller
 
         if ($sertifikasi->asesmens()->exists()) {
             return response()->json([
-                'message' => 'Sertifikasi cannot be deleted because it already has assessment data. Please deactivate it instead.'
+                'message' => 'This certification cannot be deleted because it already has assessment data. Please deactivate it instead.'
             ], 409);
         }
 

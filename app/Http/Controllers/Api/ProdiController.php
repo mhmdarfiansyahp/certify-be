@@ -80,7 +80,7 @@ class ProdiController extends Controller
 
         if ($prodi->sertifikasis()->exists() || $prodi->users()->exists() || $prodi->instrukturs()->exists()) {
             return response()->json([
-                'message' => 'Prodi cannot be deleted because it is still used by a sertifikasi, mahasiswa, or instruktur.'
+                'message' => 'This study program cannot be deleted because it is still used by a certification, student, or instructor.'
             ], 409);
         }
 

@@ -16,7 +16,13 @@ class UserController extends Controller
      */
     public function index()
     {
-        return response()->json(User::all());
+        // Frontend butuh ID prodi instruktur untuk mengisi form edit.
+        $users = User::with('prodiYangDiampu:id')->get()->map(fn (User $user) => [
+            ...$user->withoutRelations()->toArray(),
+            'prodiYangDiampu' => $user->prodiYangDiampu->pluck('id')->all(),
+        ]);
+
+        return response()->json($users);
     }
 
     /**
@@ -113,6 +119,11 @@ class UserController extends Controller
 
             if ($data['role'] === 'instruktur' && !empty($data['prodi_id'])) {
                 $user->prodiYangDiampu()->sync([$data['prodi_id']]);
+            }
+
+            // User yang dinonaktifkan harus langsung keluar dari semua sesi.
+            if (!$user->status) {
+                $user->tokens()->delete();
             }
         });
 
