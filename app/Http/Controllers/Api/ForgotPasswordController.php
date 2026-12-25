@@ -17,9 +17,9 @@ class ForgotPasswordController extends Controller
         $request->validate([
             'email' => 'required|email|exists:users,email',
         ], [
-            'email.required' => 'Email address is required.',
-            'email.email' => 'Invalid email address format.',
-            'email.exists' => 'The email address is not registered in our system.',
+            'email.required' => 'Email wajib diisi.',
+            'email.email' => 'Format email tidak valid.',
+            'email.exists' => 'Email tidak terdaftar di sistem kami.',
         ]);
 
         $user = User::where('email', $request->email)->first();
@@ -39,8 +39,7 @@ class ForgotPasswordController extends Controller
 
         return response()->json([
             'status' => 'success',
-            'message' => 'Password reset instructions have been sent to your email.',
-            'debug_token' => config('app.debug') ? $token : null 
+            'message' => 'Instruksi reset password telah dikirim ke email Anda.',
         ], 200);
     }
 
@@ -54,11 +53,11 @@ class ForgotPasswordController extends Controller
             'token' => 'required|string',
             'password' => 'required|string|min:8|confirmed',
         ], [
-            'email.required' => 'Email address is required.',
-            'email.exists' => 'Email address not found.',
-            'password.required' => 'Password is required.',
-            'password.confirmed' => 'Password confirmation does not match.',
-            'password.min' => 'Password must be at least 8 characters.',
+            'email.required' => 'Email wajib diisi.',
+            'email.exists' => 'Email tidak terdaftar di sistem kami.',
+            'password.required' => 'Password wajib diisi.',
+            'password.confirmed' => 'Konfirmasi password tidak cocok.',
+            'password.min' => 'Password minimal 8 karakter.',
         ]);
 
         // Fetch token record
@@ -69,16 +68,17 @@ class ForgotPasswordController extends Controller
         if (!$resetRecord || !Hash::check($request->token, $resetRecord->token)) {
             return response()->json([
                 'status' => 'error',
-                'message' => 'Invalid or expired reset token.'
+                'message' => 'Token reset tidak valid atau sudah kedaluwarsa.'
             ], 400);
         }
 
-        // Check if token expired (> 60 minutes)
-        if (now()->diffInMinutes($resetRecord->created_at) > 60) {
+        // Carbon 3 diffInMinutes() returns a signed value, so comparing
+        // against a past timestamp without absolute=true never expires.
+        if (now()->diffInMinutes($resetRecord->created_at, true) > 60) {
             DB::table('password_reset_tokens')->where('email', $request->email)->delete();
             return response()->json([
                 'status' => 'error',
-                'message' => 'Token has expired. Please request a new password reset.'
+                'message' => 'Token sudah kedaluwarsa. Silakan minta reset password baru.'
             ], 400);
         }
 
@@ -93,7 +93,7 @@ class ForgotPasswordController extends Controller
 
         return response()->json([
             'status' => 'success',
-            'message' => 'Your password has been successfully reset. Please log in.'
+            'message' => 'Password berhasil direset. Silakan login.'
         ], 200);
     }
 }

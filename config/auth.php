@@ -40,10 +40,6 @@ return [
             'driver' => 'session',
             'provider' => 'users',
         ],
-        // 'pengguna' => [
-        //     'driver' => 'session',
-        //     'provider' => 'pengguna',
-        // ],
         'api' => [
             'driver' => 'sanctum',
             'provider' => 'users',
@@ -72,11 +68,6 @@ return [
             'driver' => 'eloquent',
             'model' => App\Models\User::class,
         ],
-
-        'pengguna' => [
-            'driver' => 'eloquent',
-            'model' => App\Models\pengguna::class,
-        ]
 
         // 'users' => [
         //     'driver' => 'database',

@@ -1,11 +1,11 @@
 <?php
 
 use App\Http\Controllers\Api\AsesmenController;
-use App\Http\Controllers\API\AuthController;
+use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\MahasiswaKompetensiController;
-use App\Http\Controllers\API\ProdiController;
-use App\Http\Controllers\API\SertifikasiController;
-use App\Http\Controllers\API\UserController;
+use App\Http\Controllers\Api\ProdiController;
+use App\Http\Controllers\Api\SertifikasiController;
+use App\Http\Controllers\Api\UserController;
 use App\Http\Controllers\Api\Admin\DashboardController;
 use App\Http\Controllers\Api\CertificateVerificationController;
 use App\Http\Controllers\Api\ForgotPasswordController;

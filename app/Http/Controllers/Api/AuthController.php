@@ -11,12 +11,23 @@ class AuthController extends Controller
 {
     public function login(Request $request)
     {
+        $request->validate([
+            'email' => 'required|email',
+            'password' => 'required|string',
+        ]);
+
         $user = User::where('email', $request->email)->first();
 
         if (!$user || !Hash::check($request->password, $user->password)) {
             return response()->json([
                 'message' => 'Email atau password salah'
             ], 401);
+        }
+
+        if (!$user->status) {
+            return response()->json([
+                'message' => 'Akun Anda nonaktif. Hubungi admin.'
+            ], 403);
         }
 
         $token = $user->createToken('api-token')->plainTextToken;
@@ -40,7 +51,7 @@ class AuthController extends Controller
         }
 
         return response()->json([
-            'message' => 'Logout successful'
+            'message' => 'Logout berhasil'
         ]);
     }
 
