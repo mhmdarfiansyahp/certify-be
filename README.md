@@ -1,4 +1,4 @@
-# Certify — Backend API
+# Certify - Backend API
 
 Laravel 12 + Sanctum API backend for **Certify**, a university certification/assessment management system. Three roles: `admin`, `instruktur`, `mahasiswa`.
 
