@@ -16,7 +16,7 @@ class CertificateVerificationController extends Controller
 
         if (!$asesmen) {
             return response()->json([
-                'message' => 'Nomor sertifikat tidak ditemukan atau tidak terdaftar.'
+                'message' => 'Certificate number not found or not registered.'
             ], 404);
         }
 

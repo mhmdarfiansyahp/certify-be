@@ -14,7 +14,7 @@ class ProfileController extends Controller
         $user = $request->user()->load('prodi');
 
         return response()->json([
-            'message' => 'Data profile berhasil diambil',
+            'message' => 'Profile data retrieved successfully',
             'data' => $user
         ]);
     }
@@ -31,7 +31,7 @@ class ProfileController extends Controller
         $user->update($validated);
 
         return response()->json([
-            'message' => 'Profile berhasil diperbarui',
+            'message' => 'Profile updated successfully',
             'data' => $user->load('prodi')
         ]);
     }
@@ -49,17 +49,17 @@ class ProfileController extends Controller
                 Password::min(8)->letters()->numbers()
             ],
         ], [
-            'current_password.required' => 'Kata sandi saat ini wajib diisi.',
-            'password.required' => 'Kata sandi baru wajib diisi.',
-            'password.confirmed' => 'Konfirmasi kata sandi baru tidak cocok.',
-            'password.min' => 'Kata sandi baru harus memiliki minimal 8 karakter.',
+            'current_password.required' => 'Current password is required.',
+            'password.required' => 'New password is required.',
+            'password.confirmed' => 'New password confirmation does not match.',
+            'password.min' => 'New password must be at least 8 characters.',
         ]);
 
         if (!Hash::check($request->current_password, $user->password)) {
             return response()->json([
-                'message' => 'Validasi gagal',
+                'message' => 'Validation failed',
                 'errors' => [
-                    'current_password' => ['Kata sandi saat ini yang Anda masukkan salah.']
+                    'current_password' => ['The current password you entered is incorrect.']
                 ]
             ], 422);
         }
@@ -69,7 +69,7 @@ class ProfileController extends Controller
         ]);
 
         return response()->json([
-            'message' => 'Kata sandi berhasil diperbarui'
+            'message' => 'Password updated successfully'
         ], 200);
     }
 }

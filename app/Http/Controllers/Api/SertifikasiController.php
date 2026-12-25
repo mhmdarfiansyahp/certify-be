@@ -123,9 +123,16 @@ class SertifikasiController extends Controller
     public function destroy(string $id)
     {
         $sertifikasi = Sertifikasi::findOrFail($id);
+
+        if ($sertifikasi->asesmens()->exists()) {
+            return response()->json([
+                'message' => 'Sertifikasi cannot be deleted because it already has assessment data. Please deactivate it instead.'
+            ], 409);
+        }
+
         $sertifikasi->delete();
 
-        return response()->json(['message' => 'Deleted']);
+        return response()->json(['message' => 'Sertifikasi deleted successfully']);
     }
 
     public function getSertifikasi(Request $request)
@@ -148,7 +155,7 @@ class SertifikasiController extends Controller
             ->get();
 
         return response()->json([
-            'message' => 'Daftar sertifikasi instruktur',
+            'message' => 'Instructor sertifikasi list',
             'data' => $sertifikasi
         ]);
     }

@@ -57,7 +57,7 @@ class UserController extends Controller
         });
 
         return response()->json([
-            'message' => 'User berhasil dibuat',
+            'message' => 'User created successfully',
             'data' => $user
         ], 201);
     }
@@ -117,7 +117,7 @@ class UserController extends Controller
         });
 
         return response()->json([
-            'message' => 'User berhasil diperbarui',
+            'message' => 'User updated successfully',
             'data' => $user->fresh()
         ]);
     }
@@ -128,7 +128,27 @@ class UserController extends Controller
     public function destroy(string $id)
     {
         $user = User::findOrFail($id);
-        $user->delete();
-        return response()->json(['message' => 'User berhasil dihapus']);
+
+        if (
+            $user->asesmenMahasiswa()->exists()
+            || $user->asesmenSebagaiInstruktur()->exists()
+            || $user->auditLogs()->exists()
+        ) {
+            return response()->json([
+                'message' => 'User cannot be deleted because it still has assessment or audit log data.'
+            ], 409);
+        }
+
+        try {
+            DB::transaction(function () use ($user) {
+                $user->prodiYangDiampu()->detach();
+                $user->tokens()->delete();
+                $user->delete();
+            });
+        } catch (\Illuminate\Database\QueryException $e) {
+            return response()->json(['message' => 'Failed to delete user.'], 500);
+        }
+
+        return response()->json(['message' => 'User deleted successfully']);
     }
 }

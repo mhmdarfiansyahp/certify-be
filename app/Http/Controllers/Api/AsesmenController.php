@@ -3,9 +3,12 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Models\Asesmens;
 use App\Models\Sertifikasi;
 use App\Services\AsesmenService;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 
 class AsesmenController extends Controller
 {
@@ -62,5 +65,26 @@ class AsesmenController extends Controller
         return response()->json([
             'message' => $result['message']
         ], $result['code']);
+    }
+
+    public function downloadBukti(Request $request, Asesmens $asesmen)
+    {
+        $user = $request->user();
+        $isOwner = $user->role === 'mahasiswa' && (int) $asesmen->user_id === (int) $user->id;
+        $isAdmin = $user->role === 'admin';
+        $isAssignedInstruktur = $user->role === 'instruktur' && DB::table('instruktur_prodi')
+            ->where('instruktur_id', $user->id)
+            ->where('prodi_id', $asesmen->sertifikasi->prodi_id)
+            ->exists();
+
+        if (!$isOwner && !$isAdmin && !$isAssignedInstruktur) {
+            return response()->json(['message' => 'Unauthorized'], 403);
+        }
+
+        if (!$asesmen->bukti_pendukung || !Storage::disk('local')->exists('bukti-sertifikasi/' . $asesmen->bukti_pendukung)) {
+            return response()->json(['message' => 'File not found'], 404);
+        }
+
+        return Storage::disk('local')->response('bukti-sertifikasi/' . $asesmen->bukti_pendukung);
     }
 }

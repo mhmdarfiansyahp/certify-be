@@ -32,7 +32,7 @@ class AsesmenService
             return [
                 'status' => false,
                 'code' => 403,
-                'message' => 'Anda tidak memiliki akses'
+                'message' => 'You do not have access'
             ];
         }
 
@@ -66,7 +66,7 @@ class AsesmenService
             'status' => true,
 
             'data' => [
-                'message' => 'Data mahasiswa',
+                'message' => 'Student data',
 
                 'sertifikasi' => [
                     'id' => $sertifikasi->id,
@@ -99,7 +99,7 @@ class AsesmenService
         if (!$hasAccess) {
             return [
                 'code' => 403,
-                'message' => 'Anda tidak memiliki akses ke sertifikasi ini'
+                'message' => 'You do not have access to this sertifikasi'
             ];
         }
 
@@ -110,11 +110,11 @@ class AsesmenService
                 $mahasiswa = User::find($item['user_id']);
 
                 if (!$mahasiswa || $mahasiswa->role !== 'mahasiswa') {
-                    throw new \Exception("User tidak valid");
+                    throw new \Exception("Invalid user");
                 }
 
                 if ($mahasiswa->prodi_id != $sertifikasi->prodi_id) {
-                    throw new \Exception("Mahasiswa beda prodi");
+                    throw new \Exception("Student belongs to a different prodi");
                 }
 
                 $asesmen = Asesmens::where('user_id', $mahasiswa->id)
@@ -123,7 +123,7 @@ class AsesmenService
 
                 if ($asesmen && !empty($asesmen->status_kompetensi)) {
                     throw new \Exception(
-                        "Asesmen untuk mahasiswa {$mahasiswa->nama} sudah bersifat final dan tidak dapat diubah lagi."
+                        "Assessment for student {$mahasiswa->name} is already final and cannot be changed."
                     );
                 }
 
@@ -146,11 +146,11 @@ class AsesmenService
 
                     // 2. Jika ada file lama di DB, hapus dengan menambahkan kembali path foldernya
                     if ($fileNameOnly) {
-                        Storage::disk('public')->delete('bukti-sertifikasi/' . $fileNameOnly);
+                        Storage::disk('local')->delete('bukti-sertifikasi/' . $fileNameOnly);
                     }
 
-                    // 3. Simpan file baru ke folder 'bukti-sertifikasi'
-                    $fullPath = $file->store('bukti-sertifikasi', 'public');
+                    // 3. Simpan file baru ke folder privat 'bukti-sertifikasi' (bukan disk public)
+                    $fullPath = $file->store('bukti-sertifikasi', 'local');
 
                     // 4. Potong path-nya menggunakan basename() agar bersisa nama filenya saja
                     $fileNameOnly = basename($fullPath);
@@ -163,7 +163,7 @@ class AsesmenService
                     !$request->hasFile("asesmens.$index.bukti_pendukung") &&
                     !$fileNameOnly
                 ) {
-                    throw new \Exception("Bukti sertifikasi wajib untuk mahasiswa kompeten");
+                    throw new \Exception("Supporting evidence is required for a competent student");
                 }
 
                 $data = [
@@ -198,7 +198,7 @@ class AsesmenService
 
             return [
                 'code' => 200,
-                'message' => 'Input asesmen berhasil'
+                'message' => 'Assessment input successful'
             ];
         } catch (\Exception $e) {
             DB::rollBack();

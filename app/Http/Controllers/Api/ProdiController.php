@@ -77,7 +77,14 @@ class ProdiController extends Controller
     public function destroy(string $id)
     {
         $prodi = Prodi::findOrFail($id);
+
+        if ($prodi->sertifikasis()->exists() || $prodi->users()->exists() || $prodi->instrukturs()->exists()) {
+            return response()->json([
+                'message' => 'Prodi cannot be deleted because it is still used by a sertifikasi, mahasiswa, or instruktur.'
+            ], 409);
+        }
+
         $prodi->delete();
-        return response()->json(['message' => 'Prodi deleted']);
+        return response()->json(['message' => 'Prodi deleted successfully']);
     }
 }

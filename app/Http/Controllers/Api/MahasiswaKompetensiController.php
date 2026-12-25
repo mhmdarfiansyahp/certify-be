@@ -41,7 +41,7 @@ class MahasiswaKompetensiController extends Controller
             });
 
         return response()->json([
-            'message' => 'Data kompetensi mahasiswa',
+            'message' => 'Student competency data',
             'data' => $data
         ]);
     }
@@ -61,7 +61,7 @@ class MahasiswaKompetensiController extends Controller
             // 2. Pastikan mahasiswa memang sudah dinyatakan "Kompeten"
             if ($asesmen->status_kompetensi !== 'Kompeten') {
                 return response()->json([
-                    'message' => 'Surat keterangan belum tersedia atau Anda belum kompeten.'
+                    'message' => 'The competency letter is not available yet, or you have not been declared competent.'
                 ], 400);
             }
 
@@ -96,7 +96,7 @@ class MahasiswaKompetensiController extends Controller
             Log::error('PDF Download Error: ' . $e->getMessage());
 
             return response()->json([
-                'message' => 'Gagal mengunduh sertifikat: ' . $e->getMessage()
+                'message' => 'Failed to download certificate: ' . $e->getMessage()
             ], 500);
         }
     }
@@ -110,7 +110,7 @@ class MahasiswaKompetensiController extends Controller
 
         return response()->json([
             'status' => 'success',
-            'message' => 'Sertifikat Kompetensi Valid',
+            'message' => 'Valid Competency Certificate',
             'data' => [
                 'nama_mahasiswa' => $asesmen->user->name ?? $asesmen->user->nama, // Sesuaikan field nama di tabel users Anda
                 'sertifikasi'    => $asesmen->sertifikasi->nama_sertifikasi,
