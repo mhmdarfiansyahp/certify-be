@@ -2,6 +2,8 @@
 
 Laravel 12 + Sanctum API backend for **Certify**, a university certification/assessment management system. Three roles: `admin`, `instruktur`, `mahasiswa`.
 
+Frontend: [certify-fe](https://github.com/mhmdarfiansyahp/certify-fe)
+
 ## Stack
 
 - PHP 8.4, Laravel 12, PostgreSQL
@@ -22,6 +24,16 @@ php artisan storage:link   # needed for public assets (not for bukti_pendukung, 
 ```
 
 Default seed credentials: `admin@mail.com` / `password`.
+
+### Demo data
+
+For screenshots or a portfolio demo, seed a separate, empty database with English dummy data instead:
+
+```bash
+php artisan migrate --seed --seeder=DemoSeeder
+```
+
+`DemoSeeder` refuses to run in production or against a database that already has users or prodi.
 
 ## Commands
 
